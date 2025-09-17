@@ -1,0 +1,127 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h3>Cadastro de Usuários</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="name">Nome</label>
+                  <input type="text" 
+                         class="form-control" 
+                         id="name" 
+                         formControlName="name"
+                         placeholder="Digite o nome do usuário"
+                         required
+                         minlength="3">
+                  <div class="invalid-feedback" *ngIf="userForm.get('name')?.invalid && userForm.get('name')?.touched">
+                    O nome é obrigatório e deve ter pelo menos 3 caracteres.
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input type="email" 
+                         class="form-control" 
+                         id="email" 
+                         formControlName="email"
+                         placeholder="exemplo@email.com"
+                         required>
+                  <div class="invalid-feedback" *ngIf="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+                    Por favor, insira um email válido.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cpf">CPF</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="cpf" 
+                     formControlName="cpf"
+                     placeholder="Apenas números"
+                     required
+                     pattern="^[0-9]{11}$">
+              <div class="invalid-feedback" *ngIf="userForm.get('cpf')?.invalid && userForm.get('cpf')?.touched">
+                Por favor, insira um CPF válido (11 dígitos).
+              </div>
+            </div>
+            <div class="text-center mt-4">
+              <button type="submit" 
+                      class="btn btn-primary me-2" 
+                      [disabled]="!userForm.valid">
+                {{ selectedUser ? 'Atualizar' : 'Criar' }}
+              </button>
+              <button type="button" 
+                      class="btn btn-secondary" 
+                      *ngIf="selectedUser" 
+                      (click)="selectedUser = null; userForm.reset()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-header">
+          <h3>Lista de Usuários</h3>
+        </div>
+        <div class="card-body">
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" 
+                   class="form-control" 
+                   placeholder="Buscar por nome, email ou CPF..."
+                   [(ngModel)]="searchQuery"
+                   (input)="onSearchChange()">
+          </div>
+
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>CPF</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of filteredUsers" class="align-middle">
+                  <td>{{ user.name }}</td>
+                  <td>{{ user.email }}</td>
+                  <td>{{ user.cpf }}</td>
+                  <td>
+                    <div class="btn-group">
+                      <button class="btn btn-primary me-2" 
+                              (click)="editUser(user)">
+                        <i class="bi bi-pencil"></i> Editar
+                      </button>
+                      <button class="btn btn-danger" 
+                              (click)="deleteUser(user)">
+                        <i class="bi bi-trash"></i> Excluir
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr *ngIf="filteredUsers.length === 0">
+                  <td colspan="4" class="text-center">Nenhum usuário encontrado</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
